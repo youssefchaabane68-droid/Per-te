@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Per te, amore mio</title>
+<meta name="claude:search" content="Una lettera d’amore in italiano da aprire come un regalo: petali che cadono, musica dolce che parte solo con il pulsante e testo che appare parola per parola. Sfondo prugna notturno, scrittura rosa e oro, simile a una lettera animata.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c0a24;--bg2:#52183b;--rose:#f4b6c6;--deep:#b5365a;--gold:#f2cf94;--ink:#fff3ee;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(90% 70% at 50% 18%,var(--bg2),var(--bg) 72%);color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.scr{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:70px 28px;text-align:center;transition:opacity 1.2s ease,transform 1.2s ease}
+.scr.off{opacity:0;pointer-events:none;transform:scale(1.04)}
+.kicker{font-style:italic;font-size:1.2rem;color:var(--gold);opacity:.9}
+h1{font-family:"Pinyon Script","Snell Roundhand",cursive;font-weight:400;font-size:clamp(5rem,26vw,8rem);line-height:1.05;color:var(--rose);text-shadow:0 0 38px rgba(244,182,198,.45);margin:6px 0 10px}
+.sub{font-style:italic;font-size:1.45rem;line-height:1.4;max-width:19em;color:var(--ink);opacity:.92}
+.seal{margin:34px 0 14px;width:104px;height:104px;border:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,#ff9fb6,var(--deep) 68%);box-shadow:0 0 0 5px rgba(242,207,148,.4),0 16px 46px rgba(181,54,90,.6);display:grid;place-items:center;cursor:pointer;animation:beat 2.4s ease-in-out infinite}
+.seal svg{width:46px;height:46px;fill:var(--ink)}
+@keyframes beat{0%,100%{transform:scale(1)}12%{transform:scale(1.08)}26%{transform:scale(1)}38%{transform:scale(1.05)}}
+.open{font-style:italic;font-size:1.3rem;color:var(--gold)}
+.note{margin-top:30px;font-size:1rem;color:var(--rose);opacity:.7;font-style:italic}
+#letter{justify-content:center;cursor:pointer}
+#lead{font-family:"Pinyon Script",cursive;font-size:clamp(3rem,15vw,4.4rem);color:var(--rose);line-height:1.1;min-height:0;text-shadow:0 0 30px rgba(244,182,198,.4);margin-bottom:10px}
+#lead:empty{display:none}
+#txt{max-width:25em;font-style:italic;font-size:clamp(1.4rem,5.5vw,1.8rem);line-height:1.55;text-wrap:pretty}
+#txt span,#lead span{display:inline-block;opacity:0;filter:blur(6px);transform:translateY(6px);transition:opacity .9s ease,filter .9s ease,transform .9s ease}
+#txt span.on,#lead span.on{opacity:1;filter:none;transform:none}
+#heart{width:92px;height:84px;margin-top:26px;display:none}
+#heart path{fill:none;stroke:var(--rose);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:240;stroke-dashoffset:240;filter:drop-shadow(0 0 8px rgba(244,182,198,.7))}
+#heart.go path{animation:draw 2.6s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0;fill:rgba(244,182,198,.25)}}
+#again{display:none;margin-top:22px;background:none;border:1px solid var(--gold);color:var(--gold);font:italic 1.2rem "Cormorant Garamond",Georgia,serif;padding:9px 26px;border-radius:99px;cursor:pointer}
+#hint{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 54px);left:0;right:0;text-align:center;font-style:italic;color:var(--rose);opacity:0;transition:opacity .8s;font-size:1.05rem}
+#hint.on{opacity:.75;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.3}}
+#dots{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 24px);left:0;right:0;display:flex;justify-content:center;gap:9px}
+#dots i{width:7px;height:7px;border-radius:50%;background:rgba(244,182,198,.28);transition:all .5s}
+#dots i.on{background:var(--rose);box-shadow:0 0 10px var(--rose);transform:scale(1.25)}
+#mus{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;z-index:9;background:rgba(28,10,36,.55);border:1px solid rgba(242,207,148,.5);color:var(--gold);font:italic 1rem "Cormorant Garamond",Georgia,serif;padding:6px 14px;border-radius:99px;cursor:pointer;display:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.seal,#hint.on{animation:none}#txt span,#lead span{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+<button id="mus" aria-label="Musica">♪ Musica</button>
+
+<section class="scr" id="intro">
+  <p class="kicker">Alla principessa più bella del mondo</p>
+  <h1><span style="display:block;font-size:.42em;line-height:1.2">Una lettera solo</span>per te</h1>
+  <p class="sub">Ci sono cose che non riesco a dirti abbastanza, e le ho scritte qui.</p>
+  <button class="seal" id="seal" aria-label="Apri la lettera"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.7-9.6-9.3C.9 8.3 2.8 4.5 6.3 4.5c2 0 3.7 1.1 4.7 2.8l1 1.5 1-1.5c1-1.7 2.7-2.8 4.7-2.8 3.5 0 5.4 3.8 3.9 7.2C19.5 16.3 12 21 12 21z"/></svg></button>
+  <p class="open">Tocca il cuore per aprire</p>
+</section>
+
+<section class="scr off" id="letter">
+  <div id="lead"></div>
+  <p id="txt"></p>
+  <svg id="heart" viewBox="0 0 24 22"><path d="M12 20.5S3.2 15 1.6 9.4C.6 5.8 3 2.6 6.4 2.6c2.2 0 4 1.2 5 3.1 1-1.9 2.8-3.1 5-3.1 3.4 0 5.8 3.2 4.8 6.8C20.8 15 12 20.5 12 20.5z"/></svg>
+  <button id="again">Rileggi la lettera</button>
+</section>
+<div id="hint">tocca per continuare</div>
+<div id="dots"></div>
+
+<script>
+(function(){
+var P=[
+"Amore mio, non immagini quanto sono felice di averti nella mia vita e quanto mi senta fortunato ad averti incontrata. Forse non ti dico sempre tutto quello che provo, o magari non riesco a trovare le parole giuste per esprimere i miei sentimenti, ma credimi, sei molto più importante per me di quanto immagini. La tua presenza rende le mie giornate più belle e mi piace sapere di avere una persona come te con cui condividere la mia vita.",
+"Mi capita spesso di pensarti e di desiderare che tu sia qui accanto a me, anche nei momenti più semplici. A volte immagino come sarebbero le nostre giornate se fossimo sempre insieme e quanto sarebbero belle anche le cose più normali se potessimo viverle fianco a fianco. Mi mancano la tua voce, il tuo sorriso e le nostre chiacchierate. Non vedo l’ora che arrivi il giorno in cui non dovremo più sentire la mancanza l’uno dell’altra a causa della distanza.",
+"Voglio godermi ogni momento con te, creare tanti ricordi insieme e sapere che possiamo contare l’uno sull’altra, qualunque cosa succeda. Non voglio che il nostro amore resti soltanto nelle parole, voglio viverlo davvero e vedere quanto può diventare bello e forte con il tempo.",
+"Sono davvero felice che tu faccia parte della mia vita e, quando penso a tutte le cose che vorrei vivere in futuro, mi viene spontaneo immaginarti al mio fianco. Spero di riuscire a renderti felice almeno quanto tu rendi felice me e di farti sentire sempre amata e speciale.",
+"Ti amo tantissimo, amore mio. Voglio solo che continuiamo a sceglierci ogni giorno, a stare insieme e a vivere tutte le cose belle che ci aspettano. ❤️"
+];
+var $=function(i){return document.getElementById(i)};
+var intro=$('intro'),letter=$('letter'),txt=$('txt'),lead=$('lead'),hint=$('hint'),dots=$('dots'),heart=$('heart'),again=$('again'),mus=$('mus');
+var idx=-1,done=true,timer=0,started=false;
+P.forEach(function(){dots.appendChild(document.createElement('i'))});
+dots.style.visibility='hidden';
+
+/* petals */
+var cv=$('cv'),g=cv.getContext('2d'),W,H,boost=0,red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function size(){var d=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0)}
+size();addEventListener('resize',size);
+var ps=[];
+for(var n=0;n<(red?10:34);n++)ps.push(mk(true));
+function mk(r){return{x:Math.random()*W,y:r?Math.random()*H:-20,s:5+Math.random()*9,a:Math.random()*6,va:(Math.random()-.5)*.03,vy:.35+Math.random()*.7,ph:Math.random()*6,o:.25+Math.random()*.5,c:Math.random()<.3?'242,207,148':'244,182,198'}}
+function frame(){
+  g.clearRect(0,0,W,H);boost*=.965;
+  ps.forEach(function(p){
+    p.y+=p.vy*(1+boost);p.ph+=.012;p.x+=Math.sin(p.ph)*.5;p.a+=p.va*(1+boost*.3);
+    if(p.y>H+20){Object.assign(p,mk(false));p.x=Math.random()*W}
+    g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillStyle='rgba('+p.c+','+p.o+')';
+    g.beginPath();g.ellipse(0,0,p.s,p.s*.55,0,0,6.283);g.fill();g.restore();
+  });
+  requestAnimationFrame(frame);
+}
+frame();
+
+/* music: soft generated arpeggio */
+var ac,master,tick,step=0,playing=false;
+var ch=[[220,261.63,329.63,440],[174.61,220,261.63,349.23],[261.63,329.63,392,523.25],[196,246.94,293.66,392]],bs=[110,87.31,130.81,98];
+function note(f,t,d,v){var o=ac.createOscillator(),e=ac.createGain();o.type='triangle';o.frequency.value=f;e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(v,t+.02);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e);e.connect(master);o.start(t);o.stop(t+d+.05)}
+function startMusic(){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext;ac=new AC();
+    master=ac.createGain();master.gain.value=.9;
+    var dl=ac.createDelay(1),fb=ac.createGain();dl.delayTime.value=.42;fb.gain.value=.38;
+    master.connect(ac.destination);master.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(ac.destination);
+    var pat=[0,1,2,3,2,1,2,1];
+    tick=setInterval(function(){
+      var t=ac.currentTime+.05,bar=Math.floor(step/8)%4,k=step%8;
+      note(ch[bar][pat[k]],t,1.8,.15);
+      if(k===0)note(bs[bar],t,3.2,.22);
+      if(k===4)note(ch[bar][3]*2,t,2,.06);
+      step++;
+    },460);
+    playing=true;mus.style.display='block';
+  }catch(e){}
+}
+mus.onclick=function(e){e.stopPropagation();if(!ac)return;if(playing){ac.suspend();playing=false;mus.textContent='♪ Musica spenta'}else{ac.resume();playing=true;mus.textContent='♪ Musica'}};
+
+/* letter */
+function words(el,str){
+  el.innerHTML='';var out=[];
+  str.split(' ').forEach(function(w,i,a){var s=document.createElement('span');s.textContent=w;el.appendChild(s);out.push(s);if(i<a.length-1)el.appendChild(document.createTextNode(' '))});
+  return out;
+}
+function show(n){
+  idx=n;clearTimeout(timer);done=false;hint.classList.remove('on');
+  [].forEach.call(dots.children,function(d,k){d.classList.toggle('on',k===n)});
+  heart.style.display='none';heart.classList.remove('go');again.style.display='none';
+  var s=P[n],ld='';
+  if(n===0){ld='Amore mio,';s=s.replace('Amore mio, ','')}
+  lead.innerHTML='';var sp=ld?words(lead,ld):[];
+  var sp2=words(txt,s),all=sp.concat(sp2);
+  void txt.offsetWidth;
+  all.forEach(function(e,i){e.style.transitionDelay=(i*60)+'ms';e.classList.add('on')});
+  timer=setTimeout(finish,all.length*60+900);
+  all.fin=all;window._all=all;
+}
+function finish(){
+  if(done)return;done=true;clearTimeout(timer);
+  (window._all||[]).forEach(function(e){e.style.transitionDelay='0ms';e.classList.add('on')});
+  if(idx<P.length-1){hint.classList.add('on')}
+  else{boost=5;heart.style.display='block';void heart.offsetWidth;heart.classList.add('go');again.style.display='inline-block'}
+}
+letter.onclick=function(){
+  if(!done){finish();return}
+  if(idx<P.length-1)show(idx+1);
+};
+again.onclick=function(e){e.stopPropagation();show(0)};
+function openLetter(){
+  if(started)return;started=true;
+  boost=7;
+  intro.classList.add('off');
+  setTimeout(function(){letter.classList.remove('off');dots.style.visibility='visible';show(0)},900);
+}
+$('seal').onclick=openLetter;
+})();
+</script>
+</body>
+</html>
